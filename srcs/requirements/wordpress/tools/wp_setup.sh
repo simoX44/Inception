@@ -20,7 +20,7 @@ if [ ! -f "/var/www/html/wp-config.php" ]; then
     # Create wp-config.php
     wp config create \
         --path=/var/www/html \
-        --dbname="$MYSQL_DATABASE:3306" \
+        --dbname="$MYSQL_DATABASE" \
         --dbuser="$MYSQL_USER" \
         --dbpass="$MYSQL_PASSWORD" \
         --dbhost="$MYSQL_HOST" \

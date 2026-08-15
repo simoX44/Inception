@@ -30,7 +30,7 @@ services:
     secrets:
       - db_password
       - wp_admin_password
-      - wp_password
+      - wp_user_password
     volumes:
       - wp_data:/var/www/html
     networks:
@@ -60,13 +60,13 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/mmouis/data/mariadb
+      device: /home/mimo/data/mariadb
   wp_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/mmouis/data/wordpress
+      device: /home/mimo/data/wordpress
 
 networks:
   inception_network:
@@ -79,5 +79,5 @@ secrets:
     file: ../secrets/db_password.txt
   wp_admin_password:
     file: ../secrets/wp_admin_password.txt
-  wp_password:
+  wp_user_password:
     file: ../secrets/wp_user_password.txt
