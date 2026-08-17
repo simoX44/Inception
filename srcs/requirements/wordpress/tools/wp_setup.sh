@@ -18,13 +18,13 @@ if [ ! -f "/var/www/html/wp-config.php" ]; then
         --allow-root
 
     # Create wp-config.php
-    wp config create \
-        --path=/var/www/html \
-        --dbname="$MYSQL_DATABASE" \
-        --dbuser="$MYSQL_USER" \
-        --dbpass="$MYSQL_PASSWORD" \
-        --dbhost="$MYSQL_HOST" \
-        --allow-root
+	wp config create \
+    --path=/var/www/html \
+    --dbname="$MYSQL_DATABASE" \
+    --dbuser="$MYSQL_USER" \
+    --dbpass="$MYSQL_PASSWORD" \
+    --dbhost="$MYSQL_HOST:3306" \
+    --allow-root
 
     # Install WordPress and create admin user
     wp core install \
