@@ -8,6 +8,9 @@ services:
     restart: always
     env_file:
       - .env
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
     secrets:
       - db_root_password
       - db_password
@@ -25,6 +28,7 @@ services:
     restart: always
     depends_on:
       - mariadb
+      - redis
     env_file:
       - .env
     secrets:
@@ -54,19 +58,77 @@ services:
     networks:
       - inception_network
 
+  redis:
+    build: ./requirements/bonus/redis
+    container_name: redis
+    restart: always
+    networks:
+      - inception_network
+    ports:
+      - "6379:6379"
+
+  ftp:
+    build: ./requirements/bonus/ftp
+    container_name: ftp
+    restart: always
+    secrets:
+      - ftp_user
+      - ftp_password
+    volumes:
+      - wp_data:/var/www/html
+    ports:
+      - "21:21"
+      - "21100-21110:21100-21110"
+    networks:
+      - inception_network
+    depends_on:
+      - wordpress
+
+  adminer:
+    build: ./requirements/bonus/adminer
+    container_name: adminer
+    restart: always
+    networks:
+      - inception_network
+    depends_on:
+      - mariadb
+
+  cadvisor:
+    build: ./requirements/bonus/cadvisor
+    container_name: cadvisor
+    restart: always
+    privileged: true
+    devices:
+      - "/dev/kmsg:/dev/kmsg"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:rw
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    networks:
+      - inception_network
+
+  website:
+    build: ./requirements/bonus/website
+    container_name: website
+    restart: always
+    networks:
+      - inception_network
+
 volumes:
   db_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/mmouis/data/mariadb
+      device: /home/mimo/data/mariadb
   wp_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/mmouis/data/wordpress
+      device: /home/mimo/data/wordpress
 
 networks:
   inception_network:
@@ -81,3 +143,7 @@ secrets:
     file: ../secrets/wp_admin_password.txt
   wp_user_password:
     file: ../secrets/wp_user_password.txt
+  ftp_user:
+    file: ../secrets/ftp_user.txt
+  ftp_password:
+    file: ../secrets/ftp_password.txt

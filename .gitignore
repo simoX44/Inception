@@ -1,0 +1,17 @@
+# Ignore secrets and sensitive credentials
+secrets/
+*.env
+!.env.example
+
+# Ignore temporary and build files
+*.log
+.DS_Store
+
+# Ignore local volumes or database dumps if saved locally
+/data/
+/data_mariadb/
+/data_wordpress/
+
+# Ignore editor settings
+.vscode/
+.idea/

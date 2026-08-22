@@ -1,0 +1,6 @@
+secrets/
+.git
+.gitignore
+README.md
+DEV_DOC.md
+USER_DOC.md
