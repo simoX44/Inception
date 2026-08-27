@@ -59,16 +59,20 @@ services:
       - inception_network
 
   redis:
-    build: ./requirements/bonus/redis
+    build: 
+      context: ./requirements/bonus/redis
+      dockerfile: Dockerfile
+    image: redis:inception
     container_name: redis
     restart: always
     networks:
       - inception_network
-    ports:
-      - "6379:6379"
 
   ftp:
-    build: ./requirements/bonus/ftp
+    build: 
+      context: ./requirements/bonus/ftp
+      dockerfile: Dockerfile
+    image: ftp:inception
     container_name: ftp
     restart: always
     secrets:
@@ -85,7 +89,10 @@ services:
       - wordpress
 
   adminer:
-    build: ./requirements/bonus/adminer
+    build: 
+      context: ./requirements/bonus/adminer
+      dockerfile: Dockerfile
+    image: adminer:inception
     container_name: adminer
     restart: always
     networks:
@@ -94,7 +101,10 @@ services:
       - mariadb
 
   cadvisor:
-    build: ./requirements/bonus/cadvisor
+    build: 
+      context: ./requirements/bonus/cadvisor
+      dockerfile: Dockerfile
+    image: cadvisor:inception
     container_name: cadvisor
     restart: always
     privileged: true
@@ -110,7 +120,10 @@ services:
       - inception_network
 
   website:
-    build: ./requirements/bonus/website
+    build: 
+      context: ./requirements/bonus/website
+      dockerfile: Dockerfile
+    image: website:inception
     container_name: website
     restart: always
     networks:
