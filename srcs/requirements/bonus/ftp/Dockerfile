@@ -1,4 +1,4 @@
-FROM debian:bullseye
+FROM debian:bookworm
 
 RUN apt-get update -yqq && apt-get upgrade -yqq && \
 	apt-get install --no-install-recommends -yqq vsftpd && \
@@ -6,7 +6,7 @@ RUN apt-get update -yqq && apt-get upgrade -yqq && \
 
 EXPOSE 21 21100-21110
 
-COPY ./conf/vsftpd.cnf /etc/vsftpd.cnf
+COPY ./conf/vsftpd.conf /etc/vsftpd.conf
 COPY ./tools/ftp_setup.sh /usr/local/bin/ftp_setup.sh
 
 RUN mkdir -p /var/run/vsftpd/empty && \

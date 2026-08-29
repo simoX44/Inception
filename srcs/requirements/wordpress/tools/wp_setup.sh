@@ -11,6 +11,7 @@ done
 
 echo "MariaDB is ready!"
 
+cd /var/www/html
 
 if [ ! -f "/var/www/html/wp-config.php" ]; then
     wp core download --path=/var/www/html --allow-root --force
