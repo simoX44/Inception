@@ -13,7 +13,7 @@ up:
 	docker compose -f $(COMPOSE_FILE) up -d --build
 
 start:
-    docker compose -f $(COMPOSE_FILE) up -d
+	docker compose -f $(COMPOSE_FILE) up -d
 
 down:
 	docker compose -f $(COMPOSE_FILE) down
