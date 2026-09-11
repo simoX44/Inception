@@ -24,8 +24,17 @@ or:
 make up
 ```
 
-Stop services:
+Start containers:
+```bash
+make start
+```
 
+Stop containers:
+```bash
+make stop
+```
+
+Remove containers:
 ```bash
 make down
 ```
@@ -112,7 +121,17 @@ docker compose logs -f mariadb
 make up
 ```
 
-### Stop and remove runtime stack
+### Start containers
+```bash
+make start
+```
+
+### Stop containers
+```bash
+make stop
+```
+
+### remove containers 
 
 ```bash
 make down

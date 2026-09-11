@@ -108,7 +108,9 @@ Typical source folders/files in this repository:
 ```bash
 make build      # build/rebuild images
 make up         # start services
-make down       # stop services
+make start      # start containers
+make stop       # stop services
+make down       # remove the containers
 make re         # restart stack
 make clean      # cleanup containers/images (project-defined)
 make fclean     # full cleanup including volumes (project-defined)
@@ -127,12 +129,8 @@ Classic references related to this topic:
 
 - Docker documentation: https://docs.docker.com/
 - Docker Compose documentation: https://docs.docker.com/compose/
-- Docker networking: https://docs.docker.com/network/
-- Docker volumes: https://docs.docker.com/storage/volumes/
-- Docker secrets: https://docs.docker.com/engine/swarm/secrets/
-- NGINX docs: https://nginx.org/en/docs/
-- MariaDB docs: https://mariadb.com/kb/en/documentation/
-- WordPress docs: https://wordpress.org/documentation/
+- Docker networking: https://www.youtube.com/watch?v=bKFMS5C4CG0&t=23s
+- Docker : https://youtube.com/playlist?list=PLy7NrYWoggjwPggqtFsI_zMAwvG0SqYCb&si=5CxDBDDz11JBYxSw
 
 ### AI usage disclosure
 
@@ -143,7 +141,6 @@ AI tools were used to support:
 - Comparative explanations (VM vs Docker, secrets vs env vars, network modes, storage choices)
 
 AI was **not** used to replace manual validation of infrastructure behavior.  
-All operational commands, configuration choices, and runtime verification remain the developer’s responsibility.
 
 ---
 

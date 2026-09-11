@@ -84,7 +84,17 @@ or:
 make up
 ```
 
+### Start containers
+```bash
+make start
+```
+
 ### Stop containers
+```bash
+make stop
+```
+
+### Remove containers
 
 ```bash
 make down
@@ -94,7 +104,7 @@ Runs:
 docker compose -f srcs/docker-compose.yml down
 ```
 
-### Stop + remove volumes/orphans
+### make down + remove volumes/orphans
 
 ```bash
 make clean
